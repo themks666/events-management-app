@@ -4,6 +4,7 @@ import "@/globals.css";
 import Navbar from "@/components/Navbar"
 import { cn } from "@/../lib/utils";
 import Particles from "@/components/LightRays";
+import { PostHogProvider } from "@/components/PostHogProvider";
 
 
 const geist = Geist({ subsets: ["latin"], variable: "--font-sans" });
@@ -42,7 +43,8 @@ export default function RootLayout({
       )}
     >
      <body className="min-h-full relative bg-black">
-  <div className="absolute z-10 h-full w-full"> 
+  <PostHogProvider>
+  <div className="absolute z-10 h-full w-full">
     <Particles
       particleColors={["#9933ff"]}
       particleCount={200}
@@ -56,9 +58,10 @@ export default function RootLayout({
     />
   </div>
   <Navbar />
-  <main className="relative"> 
+  <main className="relative">
     {children}
   </main>
+  </PostHogProvider>
 </body>
     </html>
   );
